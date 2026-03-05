@@ -7,7 +7,8 @@ import axios from "axios";
 import SearchForm from "./SearchForm/SearchForm";
 import ArticleList from "./ArticleList/ArticleList";
 
-import type { Article} from "./types/article";
+import type { Article } from "./types/article";
+import Sidebar from "./Sidebar/Sidebar";
 
 function App() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -32,6 +33,7 @@ function App() {
       setIsLoading(false);
     }
   }
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false)
   return (
     <>
       <h1>Form</h1>
@@ -42,6 +44,8 @@ function App() {
       <OrderForm /> */}
       {articles.length > 0 && <ArticleList articles={articles} />}
 
+      <button onClick={() => setIsSidebarOpen(true)}>Open</button>
+{isSidebarOpen && <Sidebar onClose={() => setIsSidebarOpen(false)}/>}
     </>
   )
 }
